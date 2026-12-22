@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 import json
 from decimal import Decimal
 import time
+import plyer
 
 try:
     with open("prices.json", "r") as prices:
@@ -21,5 +22,9 @@ while True:
         with open("prices.json", "w") as prices:
             json.dump(str(actual_book_price), prices)
             lowest_book_price = actual_book_price
-            
+            plyer.notification.notify(
+                title="Tipping the Velvet",
+                message="The book price has decreased!"
+            )
+                
     time.sleep(60)
